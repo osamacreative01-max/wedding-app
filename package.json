@@ -1,0 +1,21 @@
+{
+  "name": "wedding-invite-showcase",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "templates": "node ../templates/build.mjs",
+    "dev": "next dev",
+    "build": "next build"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}
