@@ -94,6 +94,7 @@ export default function OrderForm() {
         <label htmlFor="o-theme">Theme</label>
         <select {...field("theme")} value={theme} onChange={(e) => setTheme(e.target.value)}>
           <option value="">Help me choose</option>
+          <option>Custom design</option>
           {themes.map((t) => <option key={t.id}>{t.name}</option>)}
         </select>
       </div>

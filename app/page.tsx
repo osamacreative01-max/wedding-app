@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import OrderForm from "@/components/OrderForm";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { faqs, included, steps } from "@/lib/content";
-import { demoLink, edgeImage, orderLink, site, themes } from "@/lib/site";
+import { demoLink, edgeImage, orderLink, site, themes, whatsappLink } from "@/lib/site";
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
@@ -17,6 +17,9 @@ const replies = [
   ["Kamran Iqbal", "Yes", 5],
   ["Nida Javed", "Yes", 3],
 ] as const;
+
+/** The same card turned to other colours, to show what a custom card can look like. */
+const hues = [["green", 125], ["blue", 205], ["red", 0], ["plum", 320], ["brown", 35]] as const;
 
 const title = `Digital Wedding Invitation Websites | ${site.name}`;
 export const metadata: Metadata = {
@@ -80,6 +83,24 @@ export default function Home() {
             </section>
           );
         })}
+
+        <section className="custom" id="custom" aria-labelledby="custom-h">
+          <div className="wrap row">
+            <div className="words">
+              <h2 id="custom-h">Custom cards, made for your shadi</h2>
+              <p>Want a design of your own? Tell us your colours, your venue and the style you like, and we make a card that only you have.</p>
+              <p>Or take one of the five themes and we change it to match your outfits or your printed card.</p>
+              <div className="acts">
+                <a className="btn" href={whatsappLink("Assalam o Alaikum, I would like a custom wedding card with my own design.")} target="_blank" rel="noopener"><WhatsAppIcon />Ask for a custom card</a>
+              </div>
+            </div>
+            <ul className="hues" aria-label="One theme in five colours">
+              {hues.map(([colour, turn]) => (
+                <li key={colour}><img src="/shots/lifafa-small.webp" alt={`Lifafa theme in ${colour}`} width={400} height={822} loading="lazy" style={{ filter: `hue-rotate(${turn}deg)` }} /></li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         <section className="sheet" aria-labelledby="sheet-h">
           <div className="wrap">

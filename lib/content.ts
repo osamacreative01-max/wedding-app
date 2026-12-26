@@ -76,6 +76,7 @@ export const steps = [
 
 export const faqs = [
   { q: "What is a digital wedding invitation website?", a: "It is a wedding card that opens in a phone's browser. It shows your names, events, times and venue, plays an animated opening, and lets guests reply. You send it as a link instead of a photo or a PDF." },
+  { q: "Can you make a custom design for us?", a: "Yes. We can make a card with your own colours and style, or change one of the five themes. Send us a picture of your printed card, outfit or decor on WhatsApp and we will tell you the price before any work starts." },
   { q: "Do my guests need to install an app?", a: "No. They tap the link and the invitation opens in the browser they already have." },
   { q: "How do I send the invitation on WhatsApp?", a: "Copy your link and paste it into any chat or group, the same way you would share any website." },
   { q: "Can one invitation show the mehndi, nikah, baraat and walima?", a: "Yes. Every event gets its own card with its date, time and dress code. Tell us in the form which events you are having." },

@@ -81,6 +81,18 @@ h1 { font-family: var(--f-lifafa); font-size: clamp(44px, 5.7vw, 82px); color: v
 .replay { display: block; margin: 16px auto -52px; min-height: 44px; padding: 0 10px; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
 .replay:hover { text-decoration-thickness: 3px; }
 
+/* custom cards: one theme in five colours */
+.custom { min-height: 100svh; display: grid; align-items: center; padding: 104px 0; }
+.custom h2 { font-family: var(--f-lifafa); font-size: clamp(42px, 5.4vw, 76px); color: var(--red); margin-bottom: 26px; }
+.custom p { font-size: 20px; max-width: 40ch; }
+.custom p + p { margin-top: 14px; }
+.hues { display: flex; justify-content: center; align-items: center; }
+.hues li { flex: 0 1 230px; min-width: 0; position: relative; }
+.hues li + li { margin-left: -9%; }
+.hues li:nth-child(2), .hues li:nth-child(4) { z-index: 1; flex-basis: 260px; }
+.hues li:nth-child(3) { z-index: 2; flex-basis: 300px; }
+.hues img { width: 100%; border: 6px solid var(--case); border-radius: 28px; box-shadow: 0 14px 30px rgb(60 10 18 / 0.34); }
+
 /* replies */
 .sheet { background: #fff; padding: 104px 0 112px; min-height: 100svh; display: grid; align-items: center; }
 .sheet h2, footer h2 { font-family: var(--f-lifafa); font-size: clamp(42px, 5.4vw, 76px); max-width: 15ch; }
@@ -234,7 +246,9 @@ footer li a:hover { background-size: 100% 3px; }
   /* on a phone the demo plays by itself, but never traps the page scroll */
   .live { width: 270px; }
   .live iframe { pointer-events: none; }
-  .sheet, .included, .ask, .faq, .story, .others { padding: 72px 0; min-height: 0; }
+  .custom p { font-size: 18px; }
+  .hues img { border-width: 3px; border-radius: 14px; }
+  .custom, .sheet, .included, .ask, .faq, .story, .others { padding: 72px 0; min-height: 0; }
   .included h2 { margin-bottom: 40px; }
   .included .grid { grid-template-columns: 1fr; gap: 32px; }
   .included h3 { font-size: 23px; }
