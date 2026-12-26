@@ -47,7 +47,12 @@ export default function LivePhone({ id, name }: { id: string; name: string }) {
               src={`${demoLink(id)}?auto`}
               title={`${name} invite, live demo`}
               style={{ transform: `scale(${scale})` }}
-              onLoad={() => setReady(true)}
+              onLoad={(e) => {
+                // a real phone shows no scrollbar
+                const page = e.currentTarget.contentDocument?.documentElement;
+                if (page) page.style.scrollbarWidth = "none";
+                setReady(true);
+              }}
             />
           )}
           <img
