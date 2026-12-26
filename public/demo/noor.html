@@ -38,7 +38,17 @@ const CONFIG = {
     {"name":"Nikah","date":"2027-05-21","time":"17:00","dress":"White, ivory or gold"},
     {"name":"Dinner","date":"2027-05-21","time":"20:00","dress":"Formal"},
     {"name":"Walima","date":"2027-05-23","time":"20:00","dress":"Soft colours, formal"}
-  ]
+  ],
+
+  /* Extras. Leave any of these empty and that part does not show. */
+  BISMILLAH: true,
+  FAMILY: "Mr and Mrs Sheikh invite you to the wedding of their daughter Zainab with Ali, son of Mr and Mrs Haider.",
+  TIMINGS: [["7:00 pm","Guests arrive"],["7:45 pm","Nikah"],["9:00 pm","Dinner"],["10:45 pm","Rukhsati"]],
+  NOTE: "Your prayers are the best gift. Please, no boxed gifts.",
+  LIVE_LINK: "",
+  PHOTOS: ["drawing:couple","drawing:rings","drawing:lanterns"],
+  CONTACTS: [{"name":"Bilal Sheikh","who":"Bride's brother","phone":"0300 0000000"},{"name":"Saad Haider","who":"Groom's brother","phone":"0300 0000000"}],
+  MUSIC: "soft"
 };
 /* ================== Nothing below here needs changing ================= */
 </script>
@@ -50,7 +60,7 @@ const CONFIG = {
 <meta name="theme-color" content="#f3e9d8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600&family=Jost:wght@400;600&family=Amiri&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -152,7 +162,7 @@ form{margin-top:24px}
 label,legend{display:block;font-weight:700;font-size:19px;margin-bottom:8px;padding:0}
 fieldset{border:0;padding:0;min-width:0}
 .field{margin-bottom:24px}
-input[type=text],input[type=password],input[type=number]{width:100%;height:54px;font-size:19px;padding:0 14px;border:2px solid var(--red);border-radius:3px;background:var(--ivory);color:var(--dark);appearance:none;-webkit-appearance:none}
+textarea,input[type=text],input[type=password],input[type=number]{width:100%;height:54px;font-size:19px;padding:0 14px;border:2px solid var(--red);border-radius:3px;background:var(--ivory);color:var(--dark);appearance:none;-webkit-appearance:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .two label{position:relative;margin:0}
 .two input{position:absolute;opacity:0;inset:0;width:100%;height:100%}
@@ -244,13 +254,53 @@ dialog h2{font-size:38px;margin-bottom:20px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-#peek1{bottom:auto;height:calc(100% - 330px)}
+#peek1{bottom:auto;height:calc(100% - 252px)}
 .mapcard{position:relative;margin-top:46px;padding:9px;background:#fff;box-shadow:var(--lift);z-index:1}
 .mapview{height:200px;overflow:hidden;background:var(--blush)}
 .mapview iframe{display:block;width:100%;height:260px;margin-top:-60px;border:0;pointer-events:none}
 .mapcard .btn{display:flex;align-items:center;justify-content:center;width:100%;margin:9px 0 0}
 .mapcard a{position:absolute;inset:0}
 .mapcard a:focus-visible{outline:3px solid var(--dark);outline-offset:3px}
+
+/* extras */
+#cover .tap.named{white-space:normal;text-wrap:balance;line-height:1.25;max-width:min(300px,86vw);margin-inline:auto;font-size:18px}
+.dv{margin:-44px -20px 0;padding:44px 20px 0}
+.fam{text-align:center;padding:6px 6px 44px;font-size:21px;line-height:1.35}
+.fam>*+*{margin-top:16px}
+#bism{font:400 31px/1.5 Amiri,"Traditional Arabic",serif;color:var(--red)}
+#dear{font-weight:700}
+#family,#note{text-wrap:balance}
+.part+.part{margin-top:64px}
+.part h2{font-size:44px}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.clock div{background:var(--pale);box-shadow:var(--lift);text-align:center;padding:16px 0 10px;font-size:16px}
+.clock b{display:block;font:400 clamp(30px,10.8cqw,42px)/1 var(--big);color:var(--red);font-variant-numeric:tabular-nums}
+.times{list-style:none;padding:0;margin-top:16px}
+.times li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:14px 4px;font-size:20px}
+.times li+li{border-top:2px dashed var(--rose)}
+.times b{color:var(--red)}
+#note{text-align:center;font-size:20px;font-weight:700}
+.part .btn{margin-top:22px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:26px}
+.photos figure{margin:0;padding:8px;background:#fff;box-shadow:var(--lift);rotate:1.2deg}
+.photos figure:nth-child(3n+1){grid-column:1/-1;rotate:-1.2deg}
+.photos figure:nth-child(3n){rotate:-1.6deg}
+.photos img,.photos svg{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+textarea{height:104px;padding:12px 14px;line-height:1.35;resize:vertical;display:block}
+.after{margin-top:56px;text-align:center}
+.after h2{font-size:44px;margin-bottom:8px}
+.who{padding:16px 0;font-size:20px}
+.who+.who{border-top:2px dashed var(--rose)}
+.who b{display:block}
+.who p{display:flex;justify-content:center;gap:28px}
+.who p a{display:grid;place-items:center;min-height:44px;font-weight:700;text-underline-offset:4px;text-decoration:underline;cursor:pointer}
+#share{margin-top:26px}
+#tune{position:fixed;z-index:30;top:calc(10px + env(safe-area-inset-top));right:max(10px,calc(50vw - 170px));width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--ivory);color:var(--dark);box-shadow:var(--lift)}
+#tune .off{display:none}
+#tune[aria-pressed=false] .on{display:none}
+#tune[aria-pressed=false] .off{display:inline}
+#made{margin-top:18px;overflow-wrap:anywhere;text-align:center}
+#made .btn{margin-top:14px}
 
 /* ================= Noor ================= */
 
@@ -299,7 +349,7 @@ h2{font-size:46px;line-height:1.05;letter-spacing:-.015em}
 .card .face::before{content:"";position:absolute;inset:3px;z-index:-1;background:linear-gradient(170deg,#fff,#f8ecd6);clip-path:polygon(32.5px 0,calc(100% - 32.5px) 0,100% 32.5px,100% calc(100% - 32.5px),calc(100% - 32.5px) 100%,32.5px 100%,0 calc(100% - 32.5px),0 32.5px)}
 .card h3{font-size:50px}
 .btn,.two input:checked+span,.count button{background-color:var(--red)}
-.btn,input[type=text],input[type=password],input[type=number],.two span,.count button{border-radius:2px;border-color:#b98b3a}
+.btn,textarea,input[type=text],input[type=password],input[type=number],.two span,.count button{border-radius:2px;border-color:#b98b3a}
 .btn.alt{background:#fffdf8;box-shadow:inset 0 0 0 1.5px #b98b3a,var(--lift)}
 .end{background:linear-gradient(#3d2a10,#5b3f18)}
 .end .last{font-size:47px;line-height:1.05}
@@ -355,6 +405,7 @@ h2{font-size:46px;line-height:1.05;letter-spacing:-.015em}
   <span class="tap" aria-hidden="true">Tap to open</span>
 </button>
 <div id="petals" aria-hidden="true"></div>
+<button id="tune" type="button" aria-label="Music" aria-pressed="true" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path class="on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 
 <main class="page" id="invite" inert>
   <div class="track" id="track"><header class="hero" id="hero">
@@ -363,6 +414,8 @@ h2{font-size:46px;line-height:1.05;letter-spacing:-.015em}
   </header></div>
 
   <section class="sheet s-ivory" data-edge="ivory" aria-label="Date and venue">
+    <div class="fam in up" id="fam"><p id="bism" lang="ar" dir="rtl" hidden>بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p><p id="dear" hidden></p><p id="family" hidden></p></div>
+    <div class="dv">
     <div class="in"><button class="tag" id="dateBtn" type="button">
       <b class="num" id="dNum"></b><b id="dMonth"></b><span id="dTime"></span><span class="do">Add to calendar</span>
     </button></div>
@@ -374,6 +427,7 @@ h2{font-size:46px;line-height:1.05;letter-spacing:-.015em}
       <a id="mapBtn" target="_blank" rel="noopener" aria-label="Get directions to the venue from where you are"></a>
     </div></div>
     <div class="peek" id="peek1" aria-hidden="true"></div>
+    </div>
   </section>
 
   <section class="sheet s-red" data-edge="red" aria-labelledby="evT">
@@ -381,6 +435,15 @@ h2{font-size:46px;line-height:1.05;letter-spacing:-.015em}
     <h2 id="evT" class="in">Events</h2>
     <div class="cards in" id="cards" tabindex="0" role="region" aria-label="Event cards, swipe sideways"></div>
     <div class="dots" id="dots" aria-hidden="true"></div>
+  </section>
+
+  <section class="sheet s-ivory" id="more" data-edge="ivory" aria-label="The wedding day">
+    <div class="part" id="cdP"><h2 id="cdT" class="in">Counting down</h2>
+      <div class="clock in up" id="clock" role="timer" aria-label="Time left until the wedding"></div></div>
+    <div class="part" id="tmP"><h2 id="tmT" class="in">The evening</h2><ol class="times in up" id="times"></ol></div>
+    <p class="part in up" id="note"></p>
+    <div class="part in up" id="liveP"><a class="btn" id="liveBtn" target="_blank" rel="noopener">Watch it live</a></div>
+    <div class="part" id="phP"><h2 id="phT" class="in">Our pictures</h2><div class="photos" id="photos"></div></div>
   </section>
 
   <section class="sheet s-blush" data-edge="blush" aria-labelledby="rsT">
@@ -400,11 +463,14 @@ h2{font-size:46px;line-height:1.05;letter-spacing:-.015em}
           <button type="button" data-step="1" aria-label="One more">+</button>
         </div>
       </div>
+      <div class="field in up"><label for="msg">A message for the couple (optional)</label><textarea id="msg" maxlength="300"></textarea></div>
       <button class="btn in up" type="submit" id="send">Send reply</button>
       <button class="btn alt in up" type="button" id="waBtn">Reply on WhatsApp</button>
       <p class="say" id="say" role="status"></p>
       <a class="btn" id="waLink" target="_blank" rel="noopener" hidden>Open WhatsApp to send</a>
     </form>
+    <div class="after" id="help"><h2 id="hpT" class="in">Questions?</h2><div class="in up" id="people"></div><p class="say" id="hSay" role="status"></p></div>
+    <a class="btn alt in up" id="share" target="_blank" rel="noopener">Share this invitation</a>
   </section>
   <footer class="end in" aria-hidden="true"><div class="air" data-n="7"></div><div class="last" id="last"></div><div id="endArt"></div></footer>
 </main>
@@ -417,6 +483,12 @@ h2{font-size:46px;line-height:1.05;letter-spacing:-.015em}
     <p class="say" id="gSay" role="status"></p>
   </form>
   <div id="total" hidden><b id="tNum"></b><p id="tWords"></p></div>
+  <form id="maker">
+    <h2>Personal links</h2>
+    <div class="field" style="margin-top:20px"><label for="toWho">Guest or family name</label><input id="toWho" type="text" maxlength="40"></div>
+    <button class="btn" type="submit">Make the link</button>
+    <div id="made" role="status"></div>
+  </form>
   <a class="plain" href="#" style="text-align:center;margin-top:36px">Back to the invitation</a>
 </main>
 
@@ -431,6 +503,7 @@ h2{font-size:46px;line-height:1.05;letter-spacing:-.015em}
 "use strict";
 const $ = id => document.getElementById(id);
 const C = CONFIG;
+const cover = $("cover"), invite = $("invite");
 const col = {"dark":"#3d2a10","red":"#6b4a1c","rose":"#c79a48","blush":"#efe0c8","pale":"#f8efdf","ivory":"#fffdf8","white":"#ffffff"};
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
@@ -547,7 +620,7 @@ h1.style.setProperty("--t","1.35s");
 C.NAME_1.split(/\s+/).forEach(w=>line(h1,w)); line(h1,"&","amp"); C.NAME_2.split(/\s+/).forEach(w=>line(h1,w));
 li=0; $("last").style.setProperty("--t",".9s");
 [C.NAME_1,"&",C.NAME_2].forEach(t=>line($("last"),t));
-["evT","rsT"].forEach(id=>{ const t=$(id).textContent; $(id).textContent=""; $(id).setAttribute("aria-label",t); letters($(id),t); });
+["evT","cdT","tmT","phT","rsT","hpT"].forEach(id=>{ const t=$(id).textContent; $(id).textContent=""; $(id).setAttribute("aria-label",t); letters($(id),t); });
 document.querySelectorAll(".tag").forEach(t=>[...t.children].forEach((c,n)=>c.style.setProperty("--n",n)));
 $("heroDate").textContent = day(C.WEDDING_DATE,{day:"numeric",month:"long",year:"numeric"});
 $("dNum").textContent = day(C.WEDDING_DATE,{day:"numeric"});
@@ -619,7 +692,6 @@ function leaf(i,time,delay,cls){
 }
 
 /* ---------- cover ---------- */
-const cover = $("cover"), invite = $("invite");
 function showInvite(){ cover.hidden=true; invite.inert=false; document.body.classList.remove("locked"); }
 cover.addEventListener("click", () => {
   if (cover.classList.contains("open")) return;
@@ -663,6 +735,100 @@ $("dateBtn").onclick = () => $("cal").showModal();
 $("calX").onclick = () => $("cal").close();
 $("cal").addEventListener("click", e => { if (e.target===$("cal")) $("cal").close(); });
 
+/* ---------- extras ---------- */
+const params = new URLSearchParams(location.search), inShowcase = params.has("auto");
+const page = location.href.split(/[?#]/)[0];
+const put = (id,text) => { $(id).textContent=text||""; $(id).hidden=!text; };
+/* a personal link ends in ?to=Name and greets that guest */
+const to = (params.get("to")||"").replace(/\s+/g," ").trim().slice(0,40);
+if (to) { const tap=cover.querySelector(".tap"); tap.classList.add("named"); tap.textContent=`${to}, tap to open`; cover.setAttribute("aria-label",`${to}, open the invitation`); }
+$("bism").hidden = !C.BISMILLAH;
+put("dear", to && `Dear ${to},`); put("family", C.FAMILY || (to && "You are invited to our wedding."));
+$("fam").hidden = $("bism").hidden && $("family").hidden;
+
+const units = ["days","hours","minutes","seconds"].map(n=>{ const d=el("div",""), b=el("b","0"); d.append(b,n); $("clock").append(d); return [b,d.lastChild,n]; });
+function tick(){
+  const s=Math.floor((start-Date.now())/1000);
+  $("cdP").hidden = s<=0;
+  $("more").hidden = [...$("more").querySelectorAll(".part")].every(p=>p.hidden);
+  if (s<=0) return clearInterval(ticking);
+  [Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach((v,i)=>{ const [b,word,n]=units[i]; if(b.textContent!==String(v)){ b.textContent=v; word.data = v===1?n.slice(0,-1):n; } });
+}
+
+(C.TIMINGS||[]).forEach(([time,what])=>{ const li=el("li",""); li.append(el("b",time),el("span",what)); $("times").append(li); });
+$("tmP").hidden = !$("times").children.length;
+put("note",C.NOTE);
+$("liveP").hidden = !C.LIVE_LINK; if (C.LIVE_LINK) $("liveBtn").href=C.LIVE_LINK;
+
+/* cut paper drawings for the demos. A real wedding uses its own photo files */
+const DRAW = {
+  couple:`<rect width="240" height="300" fill="var(--blush)"/><path d="M20 300V130Q20 22 120 14Q220 22 220 130V300Z" fill="var(--ivory)" filter="url(#sh)"/><circle cx="120" cy="82" r="38" fill="var(--pale)"/>
+    <path d="M24 300C24 236 30 196 50 182L68 172H88L106 182C120 196 126 236 126 300Z" fill="var(--red)" filter="url(#sh)"/><path d="M78 176V300" stroke="var(--blush)" stroke-width="2"/><rect x="69" y="150" width="18" height="26" rx="7" fill="#c98f68"/><circle cx="60" cy="144" r="4.5" fill="#d9a27c"/><circle cx="96" cy="144" r="4.5" fill="#d9a27c"/><circle cx="78" cy="142" r="18.5" fill="#2e1b16"/>
+    <path d="M71 136H86L95 214L78 220Z" fill="var(--rose)" filter="url(#sh)"/><path d="M54 144C46 104 110 104 102 144Q78 128 54 144Z" fill="var(--dark)" filter="url(#sh)"/><path d="M58 132Q78 112 98 130" stroke="var(--rose)" stroke-width="3" fill="none"/>
+    <path d="M112 300C116 222 128 184 146 162C144 118 194 118 192 162C210 184 224 222 228 300Z" fill="var(--rose)" filter="url(#sh)"/><path d="M122 300C126 228 138 192 154 168C152 130 186 130 184 168C200 192 214 228 218 300" fill="none" stroke="var(--ivory)" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/><path d="M169 150V300M150 206Q169 218 188 206M144 246Q169 260 194 246" stroke="var(--blush)" stroke-width="2" fill="none"/>`,
+  rings:`<rect width="240" height="300" fill="var(--rose)"/><circle cx="120" cy="150" r="98" fill="var(--pale)" filter="url(#sh)"/><g fill="none" stroke-width="11" filter="url(#sh)"><circle cx="98" cy="166" r="38" stroke="#c9973f"/><circle cx="144" cy="166" r="38" stroke="#e2bd6d"/></g><path d="M144 98L160 113L144 131L128 113Z" fill="var(--ivory)" filter="url(#sh)"/><path d="M128 113H160M144 98V131" stroke="var(--rose)" stroke-width="1.5"/>`,
+  lanterns:`<rect width="240" height="300" fill="var(--dark)"/><path d="M0 300V214Q60 176 120 214T240 206V300Z" fill="var(--red)" filter="url(#sh)"/>${[[62,96,1],[126,150,1.25],[190,78,.9]].map(([x,y,s])=>`<path d="M${x} 0V${y}" stroke="#e2bd6d" stroke-width="2"/><g transform="translate(${x} ${y}) scale(${s})"><circle cy="34" r="40" fill="#ffd98a" opacity=".2"/><path d="M-14 12L0 -4L14 12Z" fill="#e2bd6d"/><path d="M-16 12H16L20 34L12 58H-12L-20 34Z" fill="#c9973f" filter="url(#sh)"/><path d="M-9 18H9L12 34L7 52H-7L-12 34Z" fill="#fff0c2"/><path d="M0 18V52" stroke="#c9973f" stroke-width="2"/><path d="M-9 58H9V63H-9Z" fill="#e2bd6d"/></g>`).join("")}`
+};
+(C.PHOTOS||[]).forEach((p,i)=>{
+  const f=el("figure","","in up"), art=DRAW[p.replace("drawing:","")];
+  if (art) f.innerHTML=`<svg viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Paper drawing of ${{couple:"a bride and groom",rings:"two wedding rings",lanterns:"lanterns"}[p.replace("drawing:","")]}">${art}</svg>`;
+  else { const im=el("img",""); im.alt=`${both}, picture ${i+1}`; im.loading="lazy"; im.onerror=()=>f.remove(); im.src=p; f.append(im); }
+  $("photos").append(f);
+});
+$("phP").hidden = !$("photos").children.length;
+
+(C.CONTACTS||[]).forEach(c=>{
+  const box=el("div","","who"), p=el("p",""), call=el("a","Call"), wa=el("a","WhatsApp"), n=c.phone.replace(/\D/g,"");
+  if (C.DEMO) [call,wa].forEach(a=>{ a.href="#"; a.onclick=e=>{ e.preventDefault(); $("hSay").textContent="This is a demo, so there is no real number."; }; });
+  else { call.href="tel:"+c.phone.replace(/[^\d+]/g,""); wa.href="https://wa.me/"+n.replace(/^0(?!0)/,"92").replace(/^00/,""); wa.target="_blank"; wa.rel="noopener"; }
+  call.setAttribute("aria-label",`Call ${c.name}`); wa.setAttribute("aria-label",`WhatsApp ${c.name}`);
+  p.append(call,wa); box.append(el("b",c.name),el("span",c.who||""),p); $("people").append(box);
+});
+$("help").hidden = !$("people").children.length;
+
+const shareText = `${both}, ${$("heroDate").textContent}. You are invited:`;
+$("share").href = "https://wa.me/?text="+encodeURIComponent(`${shareText} ${page}`);
+$("share").onclick = e => { if (navigator.share) { e.preventDefault(); navigator.share({title:both,text:shareText,url:page}).catch(()=>{}); } };
+
+/* personal links are made on the private page (#guests) */
+$("maker").addEventListener("submit",e=>{
+  e.preventDefault(); const n=$("toWho").value.replace(/\s+/g," ").trim(), box=$("made"); box.textContent="";
+  if (!n) { box.textContent="Please write a name."; return $("toWho").focus(); }
+  const link=`${page}?to=${encodeURIComponent(n)}`, a=el("a","Send on WhatsApp","btn");
+  a.href="https://wa.me/?text="+encodeURIComponent(`Dear ${n}, you are invited to the wedding of ${both}.\n${link}`); a.target="_blank"; a.rel="noopener";
+  box.append(el("p",link),a);
+});
+
+/* ---------- music: starts with the guest's own tap, and stops when the page is hidden ---------- */
+const tune = $("tune"); let audio=null, synth=null, loop=0, next=0, playing=false;
+const NOTES = [0,7,12,16,14,12,7,9, 0,7,14,16,19,16,14,12, 5,9,12,14,16,14,12,9, 7,14,12,9,7,4,2,0];
+function pluck(ctx,out,t,semi,level){
+  const f=261.63*2**(semi/12);
+  [[1,"triangle",1],[2,"sine",.35],[3,"sine",.12]].forEach(([m,type,v])=>{ const o=ctx.createOscillator(), g=ctx.createGain();
+    o.type=type; o.frequency.value=f*m; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(level*v,t+.012); g.gain.exponentialRampToValueAtTime(.0001,t+2.4/m);
+    o.connect(g).connect(out); o.start(t); o.stop(t+2.5/m); });
+}
+/* one round of the tune. Returns how long it lasts */
+function round(ctx,out,t){ const beat=.46;
+  NOTES.forEach((n,i)=>{ pluck(ctx,out,t+i*beat,n,i%8===0?.13:.085); if(i%8===0) pluck(ctx,out,t+i*beat,n-12,.11); });
+  return NOTES.length*beat; }
+function room(ctx){ const inn=ctx.createGain(), d=ctx.createDelay(1), back=ctx.createGain(), wet=ctx.createGain();
+  d.delayTime.value=.34; back.gain.value=.36; wet.gain.value=.4; inn.connect(ctx.destination); inn.connect(d); d.connect(back).connect(d); d.connect(wet).connect(ctx.destination); return inn; }
+function music(on){
+  playing=on; tune.setAttribute("aria-pressed",on);
+  if (C.MUSIC!=="soft") { audio ||= Object.assign(new Audio(C.MUSIC),{loop:true,volume:.6}); if(on) audio.play().catch(()=>{ playing=false; tune.setAttribute("aria-pressed",false); }); else audio.pause(); return; }
+  if (!synth) { if(!on) return; const ctx=new AudioContext(); synth={ctx,out:room(ctx)}; next=ctx.currentTime+.1; }
+  clearInterval(loop);
+  if (on) { synth.ctx.resume(); const more=()=>{ if(next<synth.ctx.currentTime+2) next=Math.max(next,synth.ctx.currentTime+.1)+0, next+=round(synth.ctx,synth.out,next); }; more(); loop=setInterval(more,500); }
+  else synth.ctx.suspend();
+}
+if (C.MUSIC && !inShowcase) {
+  cover.addEventListener("click",()=>{ if(tune.hidden){ tune.hidden=false; music(true); } });
+  tune.onclick=()=>music(!playing);
+  document.addEventListener("visibilitychange",()=>{ if(!playing) return; const a=audio||synth?.ctx; if(document.hidden) a?.[audio?"pause":"suspend"](); else a?.[audio?"play":"resume"](); });
+}
+const ticking = setInterval(tick,1000); tick();
+
 /* ---------- talking to the Google Sheet ---------- */
 /* Sent as plain text so the browser lets us READ the answer. "Saved" depends on that answer. */
 async function ask(data){
@@ -695,14 +861,15 @@ async function save(viaWhatsApp){
   busy=true;
   const locked=[...form.elements].filter(e=>!e.disabled); locked.forEach(e=>e.disabled=true);
   tell(say,"Sending your reply…");
-  const r = await ask({action:"rsvp",name,coming,guests});
+  const message=$("msg").value.trim().replace(/\s+/g," ");
+  const r = await ask({action:"rsvp",name,coming,guests,message});
   locked.forEach(e=>e.disabled=false); busy=false;
   if (r && r.ok===true && r.saved===true) {
     tell(say,`Saved. Thank you, ${name}.`);
     if (coming==="yes") { const b=say.getBoundingClientRect(); burst(b.left+b.width/2,b.top,26); }
     if (viaWhatsApp) {
       if (!C.WHATSAPP) return tell(say,"Saved. The WhatsApp number has not been added yet.");
-      const msg = coming==="yes" ? `Wedding reply\nName: ${name}\nComing: Yes\nGuests: ${guests}` : `Wedding reply\nName: ${name}\nComing: No`;
+      const msg = (coming==="yes" ? `Wedding reply\nName: ${name}\nComing: Yes\nGuests: ${guests}` : `Wedding reply\nName: ${name}\nComing: No`) + (message ? `\nMessage: ${message}` : "");
       waLink.href=`https://wa.me/${C.WHATSAPP.replace(/\D/g,"")}?text=${encodeURIComponent(msg)}`;
       waLink.hidden=false; waLink.focus();
     }
@@ -718,6 +885,7 @@ function route(){
   const priv = location.hash==="#guests";
   $("guests").hidden=!priv; invite.hidden=priv;
   $("total").hidden=true; $("pass").value=""; tell($("gSay"),"");
+  if (priv && playing) music(false);
   if (priv) { cover.hidden=true; document.body.classList.remove("locked"); }
   else if (!cover.classList.contains("open")) { cover.hidden=false; document.body.classList.add("locked"); }
   scrollTo(0,0);
@@ -735,7 +903,7 @@ $("login").addEventListener("submit", async e => {
     no_password_set:"Set GUEST_PASSWORD in your Apps Script first.",not_connected:"The Google Sheet is not connected yet.",demo:"This is a demo, so there is no guest list."})[r&&r.error]||"No answer from the Google Sheet. Try again.",true);
 });
 
-const NODES = () => [...document.querySelectorAll("#cover svg,#cover .lf .grow,#cover .ring,#heroArt svg.layer,#invite svg.layer,#invite svg.wv,#invite [data-edge] svg,#invite svg[data-edge],#invite .halo,#invite .rayspin,#invite .hang,#invite .lf .grow,#invite .fl .ring")]
+const NODES = () => [...document.querySelectorAll("#cover svg,#cover .lf .grow,#cover .ring,#heroArt svg.layer,#invite svg.layer,#invite svg.wv,#invite [data-edge] svg:not(.photos svg),#invite svg[data-edge],#invite .halo,#invite .rayspin,#invite .hang,#invite .lf .grow,#invite .fl .ring")]
   .filter(n => !n.querySelector(".gull,.halo,.rayspin,.ring,.grow") && !(n.matches("svg") && n.closest("#defs")));
 const pictureKey = n => (n.closest("#cover")?"c":"i")+n.innerHTML;
 

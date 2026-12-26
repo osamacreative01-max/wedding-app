@@ -63,6 +63,8 @@ export const included = [
   { h: "Mehndi, nikah, baraat and walima", p: "Each event has its own card with the day, time and dress code. Guests swipe from one to the next, so nobody has to ask what to wear." },
   { h: "One link for WhatsApp", p: "Your shadi card is a web page. Paste the link in family groups or send it to one person at a time. Guests need no app and no account." },
   { h: "Add to calendar", p: "A tap on the date saves the wedding in the guest's own calendar, on iPhone or Android." },
+  { h: "Each guest's own name", p: "Make a separate link for every family. The card greets them by name, so it feels like it was written for them." },
+  { h: "Your family's words", p: "Bismillah, the parents' names, the evening's timings, your pictures and a countdown, with soft music that guests can switch off." },
   { h: "Late changes", p: "If the hall or the time changes, the page is updated and the same link shows the new details. A printed card cannot do that." },
 ];
 
@@ -78,6 +80,10 @@ export const faqs = [
   { q: "How do I send the invitation on WhatsApp?", a: "Copy your link and paste it into any chat or group, the same way you would share any website." },
   { q: "Can one invitation show the mehndi, nikah, baraat and walima?", a: "Yes. Every event gets its own card with its date, time and dress code. Tell us in the form which events you are having." },
   { q: "How does the RSVP work?", a: "Guests write their name, choose yes or no, and say how many people are coming. The reply is saved in your Google Sheet. If someone answers again under the same name, the new answer replaces the old one." },
+  { q: "Can guests send a message with their reply?", a: "Yes. There is a place for a dua or a few words to the couple. The message is saved in your Google Sheet next to the guest's name." },
+  { q: "Can each guest get a card with their own name?", a: "Yes. The invitation has a page where you write a name and get a link for that guest. When they open it, the card greets them by name." },
+  { q: "Can we add our own photos and music?", a: "Yes. Send us your pictures and an audio file. If you have no music of your own, the card can play a gentle tune. It starts when the guest opens the card, and one tap turns it off." },
+  { q: "Can family abroad watch the wedding?", a: "If you stream it on YouTube or Zoom, we can put a button for it on the invitation." },
   { q: "Who can see the guest list?", a: "The replies are in your own Google Sheet. The invitation also has a private page with your total number of guests, and it opens only with your password." },
   { q: "Can guests get directions to the hall?", a: "Yes. The invitation has a map of your venue. One tap opens Google Maps with the route from where the guest is to the venue." },
   { q: "What if the time or venue changes after I send it?", a: "We update the page. Your guests keep the same link and see the new details the next time they open it." },
