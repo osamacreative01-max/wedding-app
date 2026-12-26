@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { directionsLink, themes, whatsappLink } from "@/lib/site";
-import VenueMap from "./VenueMap";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 const events = ["Dholki", "Mehndi", "Nikah", "Baraat", "Walima"];
@@ -12,7 +11,6 @@ export default function OrderForm() {
   const form = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [link, setLink] = useState("");
-  const [place, setPlace] = useState("");
   const [theme, setTheme] = useState("");
 
   useEffect(() => {
@@ -90,8 +88,7 @@ export default function OrderForm() {
       </fieldset>
       <div className="f wide">
         <label htmlFor="o-venue">Venue and city <i>optional</i></label>
-        <input {...field("venue")} maxLength={160} onBlur={(e) => setPlace(e.target.value.trim())} />
-        {place && <VenueMap place={place} />}
+        <input {...field("venue")} maxLength={160} />
       </div>
       <div className="f">
         <label htmlFor="o-theme">Theme</label>

@@ -18,7 +18,6 @@ export const demoLink = (id: string) => (process.env.NODE_ENV === "development" 
 
 /** Leaves out the starting point, so Google Maps begins from the visitor's own location. */
 export const directionsLink = (place: string) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place)}`;
-export const mapEmbed = (place: string) => `https://maps.google.com/maps?q=${encodeURIComponent(place)}&z=14&output=embed`;
 
 export type Theme = {
   id: "barf" | "noor" | "shalimar" | "samandar" | "lifafa";

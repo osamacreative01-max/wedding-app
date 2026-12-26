@@ -13,7 +13,6 @@ export default function Frame({ children }: { children: ReactNode }) {
         <nav aria-label="Main">
           <a href="/#barf">Themes</a>
           <a href="/#included">What you get</a>
-          <a href="/#map">Map</a>
           <a href="/#faq">Questions</a>
         </nav>
         <a className="btn small" href="/#order">Order an invite</a>

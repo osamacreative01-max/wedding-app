@@ -4,7 +4,6 @@ import LivePhone from "@/components/LivePhone";
 import Frame from "@/components/Frame";
 import JsonLd from "@/components/JsonLd";
 import OrderForm from "@/components/OrderForm";
-import TryMap from "@/components/TryMap";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { faqs, included, steps } from "@/lib/content";
 import { demoLink, edgeImage, orderLink, site, themes } from "@/lib/site";
@@ -114,17 +113,6 @@ export default function Home() {
             <div className="grid">
               {included.map((x) => <div key={x.h}><h3>{x.h}</h3><p>{x.p}</p></div>)}
             </div>
-          </div>
-        </section>
-
-        <section className="where" id="map" aria-labelledby="map-h">
-          <div className="wrap">
-            <div>
-              <h2 id="map-h">Guests tap the map and get directions</h2>
-              <p>The map on your invitation knows where the wedding is. When a guest taps it, Google Maps opens with the way from their own location to the hall.</p>
-              <p>Try it with your venue.</p>
-            </div>
-            <TryMap />
           </div>
         </section>
 
