@@ -1,17 +1,20 @@
 // Change these lines to make the site yours.
 export const site = {
-  name: "Paper Invites",
+  name: "Online Wedding Card",
   // Digits only, with country code
   whatsapp: "923401313713",
   phone: "0340 1313713",
   // Your web address once the site is online, such as "https://yourname.com" (no slash at the end).
   // Google needs it for the sitemap, and WhatsApp for the picture that shows when you share the link.
-  url: "",
+  url: "https://wedding-card-studioo.vercel.app",
 };
 
 export const whatsappLink = (text: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 export const orderLink = (theme?: string) =>
   whatsappLink(theme ? `Assalam o Alaikum, I would like the ${theme} wedding invite.` : "Assalam o Alaikum, I would like a wedding invitation website.");
+
+/** The host serves demo/barf.html at /demo/barf/ and answers 404 on the .html address. The local preview only knows the file. */
+export const demoLink = (id: string) => (process.env.NODE_ENV === "development" ? `/demo/${id}.html` : `/demo/${id}/`);
 
 /** Leaves out the starting point, so Google Maps begins from the visitor's own location. */
 export const directionsLink = (place: string) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place)}`;

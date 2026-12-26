@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { demoLink } from "@/lib/site";
 
 /**
  * A phone that plays the real invite. The invite only runs while the phone is on
@@ -43,7 +44,7 @@ export default function LivePhone({ id, name }: { id: string; name: string }) {
           {playing && scale > 0 && (
             <iframe
               key={take}
-              src={`/demo/${id}.html?auto`}
+              src={`${demoLink(id)}?auto`}
               title={`${name} invite, live demo`}
               style={{ transform: `scale(${scale})` }}
               onLoad={() => setReady(true)}

@@ -5,7 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import LivePhone from "@/components/LivePhone";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { themePages } from "@/lib/content";
-import { orderLink, site, themes, type Theme } from "@/lib/site";
+import { demoLink, orderLink, site, themes, type Theme } from "@/lib/site";
 
 type Props = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
@@ -30,7 +30,7 @@ export default async function ThemePage({ params }: Props) {
             <h1>{c.h1}</h1>
             <p>{c.intro}</p>
             <div className="acts">
-              <a className="btn" href={`/demo/${t.id}.html`} target="_blank" rel="noopener">Open the {t.name} demo</a>
+              <a className="btn" href={demoLink(t.id)} target="_blank" rel="noopener">Open the {t.name} demo</a>
               <a className="btn line" href={orderLink(t.name)} target="_blank" rel="noopener"><WhatsAppIcon />Order this theme</a>
             </div>
           </div>

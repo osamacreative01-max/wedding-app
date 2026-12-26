@@ -7,7 +7,7 @@ import OrderForm from "@/components/OrderForm";
 import TryMap from "@/components/TryMap";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { faqs, included, steps } from "@/lib/content";
-import { edgeImage, orderLink, site, themes } from "@/lib/site";
+import { demoLink, edgeImage, orderLink, site, themes } from "@/lib/site";
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
@@ -67,7 +67,7 @@ export default function Home() {
                   <p>{t.opening}</p>
                   <p>{t.suits}</p>
                   <div className="acts">
-                    <a className="btn" href={`/demo/${t.id}.html`} target="_blank" rel="noopener">Open the {t.name} demo</a>
+                    <a className="btn" href={demoLink(t.id)} target="_blank" rel="noopener">Open the {t.name} demo</a>
                     <a className="btn line" href={buy} target="_blank" rel="noopener"><WhatsAppIcon />Order this theme</a>
                   </div>
                   <a className="more" href={`/themes/${t.id}/`}>More about {t.name}</a>
